@@ -1,0 +1,6 @@
+{
+  "name": "ruview",
+  "version": "1.0.0",
+  "description": "Lightweight code-review plugin for Italia a Tavola. Adds /ruview to inspect diffs and surface issues before pushing.",
+  "skills": ["ruview.md"]
+}
