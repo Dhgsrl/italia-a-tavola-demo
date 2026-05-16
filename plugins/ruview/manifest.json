@@ -1,0 +1,27 @@
+{
+  "name": "ruview",
+  "version": "1.0.0",
+  "description": "End-to-end RuView toolkit: getting started, ESP32 hardware setup, configuration, sensing applications (presence / vitals / pose / sleep / MAT), camera-free + camera-supervised model training, advanced multistatic sensing, CLI / API / WASM, mmWave radar, and witness verification",
+  "author": {
+    "name": "ruvnet",
+    "url": "https://github.com/ruvnet/RuView"
+  },
+  "commands": [
+    { "name": "getting-started",    "file": "commands/getting-started.md",    "description": "Onboarding walkthrough: install dependencies, first capture, verify hardware" },
+    { "name": "hardware-setup",     "file": "commands/hardware-setup.md",     "description": "ESP32 / ESP32-S3 wiring, firmware flash, and channel calibration" },
+    { "name": "configure",          "file": "commands/configure.md",          "description": "Edit RuView config files: profiles, thresholds, antenna layout, output sinks" },
+    { "name": "sense-presence",     "file": "commands/sense-presence.md",     "description": "Human presence detection: zone definition, occupancy events, false-positive tuning" },
+    { "name": "sense-vitals",       "file": "commands/sense-vitals.md",       "description": "Contactless vital-signs monitoring: breathing rate, heart rate, motion index" },
+    { "name": "sense-pose",         "file": "commands/sense-pose.md",         "description": "Coarse body-pose estimation using WiFi CSI phase & amplitude" },
+    { "name": "sense-sleep",        "file": "commands/sense-sleep.md",        "description": "Overnight sleep-stage tracking: REM / NREM classification, movement log" },
+    { "name": "sense-mat",          "file": "commands/sense-mat.md",          "description": "Multi-Antenna Tracking (MAT): people counting, trajectory, dwell time" },
+    { "name": "train-model",        "file": "commands/train-model.md",        "description": "Camera-free model training: label CSI streams, run pipeline, evaluate accuracy" },
+    { "name": "train-supervised",   "file": "commands/train-supervised.md",   "description": "Camera-supervised training: sync video frames with CSI for ground-truth labels" },
+    { "name": "multistatic",        "file": "commands/multistatic.md",        "description": "Advanced multistatic sensing: multi-node time-sync, coherent combining, MIMO" },
+    { "name": "cli",                "file": "commands/cli.md",                "description": "RuView CLI reference: capture, replay, export, daemon, diagnostics" },
+    { "name": "api",                "file": "commands/api.md",                "description": "REST / WebSocket API: endpoints, authentication, streaming events, SDKs" },
+    { "name": "wasm",               "file": "commands/wasm.md",               "description": "WASM build and browser deployment: bundle, embed, edge inference" },
+    { "name": "mmwave",             "file": "commands/mmwave.md",             "description": "mmWave radar integration: TI IWR series config, point-cloud overlay with WiFi" },
+    { "name": "witness-verify",     "file": "commands/witness-verify.md",     "description": "Witness verification: cryptographic event attestation and audit log export" }
+  ]
+}
