@@ -159,13 +159,14 @@ const BRAND_STYLES = `
     outline: none;
     transition: border-color 0.2s, background 0.2s;
   }
-  .iat-input:focus { border-color: ${GOLD}; background: rgba(250,245,232,0.10); }
+  .iat-input:focus-visible { border-color: ${GOLD}; background: rgba(250,245,232,0.10); box-shadow: 0 0 0 3px rgba(201,168,76,0.35); }
   .iat-input.light {
     background: rgba(26,18,8,0.04);
     border-color: rgba(139,105,20,0.35);
     color: ${CHARCOAL};
   }
-  .iat-input.light:focus { border-color: ${GOLD_DARK}; background: rgba(26,18,8,0.08); }
+  .iat-input.light:focus-visible { border-color: ${GOLD_DARK}; background: rgba(26,18,8,0.08); box-shadow: 0 0 0 3px rgba(139,105,20,0.30); }
+  label.iat-label { display: block; cursor: pointer; }
   
   .iat-label {
     font-family: 'Cinzel', serif;
@@ -203,7 +204,15 @@ const BRAND_STYLES = `
   .iat-btn.dark-bg:hover:not(:disabled) { background: ${BLACK}; }
   .iat-btn.link-send { background: ${GOLD_DARK}; color: ${IVORY}; }
   .iat-btn.link-send:hover:not(:disabled) { background: ${CHARCOAL}; }
-  
+  .iat-btn:focus-visible, .iat-icon-btn:focus-visible {
+    outline: 2px solid ${GOLD_SOFT}; outline-offset: 2px;
+  }
+
+  .iat-card-select { cursor: pointer; }
+  .iat-card-select:focus-visible {
+    outline: 2px solid ${GOLD_SOFT}; outline-offset: 3px;
+  }
+
   .iat-card {
     background: rgba(250,245,232,0.04);
     border: 1px solid rgba(201,168,76,0.25);
@@ -398,32 +407,34 @@ const PublicView = ({ reservations, onAddReservation, onBack }) => {
 
             <div style={{ display: 'grid', gap: 20 }}>
               <div>
-                <div className="iat-label">Cognome *</div>
-                <input className="iat-input" type="text" value={form.surname}
+                <label className="iat-label" htmlFor="pub-surname">Cognome *</label>
+                <input className="iat-input" id="pub-surname" type="text" value={form.surname}
                   onChange={e => setForm({ ...form, surname: e.target.value })}
                   placeholder="Il cognome della prenotazione" />
               </div>
               <div>
-                <div className="iat-label">Email *</div>
-                <input className="iat-input" type="email" value={form.email}
+                <label className="iat-label" htmlFor="pub-email">Email *</label>
+                <input className="iat-input" id="pub-email" type="email" value={form.email}
                   onChange={e => setForm({ ...form, email: e.target.value })}
                   placeholder="nome@email.it" />
               </div>
               <div>
-                <div className="iat-label">Telefono *</div>
-                <input className="iat-input" type="tel" value={form.phone}
+                <label className="iat-label" htmlFor="pub-phone">Telefono *</label>
+                <input className="iat-input" id="pub-phone" type="tel" value={form.phone}
                   onChange={e => setForm({ ...form, phone: e.target.value })}
                   placeholder="+39 ..." />
               </div>
               <div>
-                <div className="iat-label">Numero di partecipanti *</div>
+                <div className="iat-label" id="pub-guests-label">Numero di partecipanti *</div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
-                  <button onClick={() => setForm({ ...form, guests: Math.max(1, form.guests - 1) })}
+                  <button type="button" className="iat-icon-btn" aria-label="Diminuisci numero di partecipanti"
+                    onClick={() => setForm({ ...form, guests: Math.max(1, form.guests - 1) })}
                     style={{ background: 'transparent', border: `1px solid ${GOLD}`, color: GOLD,
                       width: 42, height: 42, fontSize: 24, cursor: 'pointer' }}>−</button>
-                  <div style={{ fontFamily: "'Cinzel', serif", fontSize: 36, color: IVORY,
+                  <div role="status" aria-live="polite" aria-labelledby="pub-guests-label" style={{ fontFamily: "'Cinzel', serif", fontSize: 36, color: IVORY,
                     minWidth: 60, textAlign: 'center', fontWeight: 700 }}>{form.guests}</div>
-                  <button onClick={() => setForm({ ...form, guests: Math.min(20, form.guests + 1) })}
+                  <button type="button" className="iat-icon-btn" aria-label="Aumenta numero di partecipanti"
+                    onClick={() => setForm({ ...form, guests: Math.min(20, form.guests + 1) })}
                     style={{ background: 'transparent', border: `1px solid ${GOLD}`, color: GOLD,
                       width: 42, height: 42, fontSize: 24, cursor: 'pointer' }}>+</button>
                   <div style={{ marginLeft: 'auto', textAlign: 'right' }}>
@@ -435,8 +446,8 @@ const PublicView = ({ reservations, onAddReservation, onBack }) => {
                 </div>
               </div>
               <div>
-                <div className="iat-label">Note (facoltativo)</div>
-                <textarea className="iat-input" rows={3} value={form.notes}
+                <label className="iat-label" htmlFor="pub-notes">Note (facoltativo)</label>
+                <textarea className="iat-input" id="pub-notes" rows={3} value={form.notes}
                   onChange={e => setForm({ ...form, notes: e.target.value })}
                   placeholder="Allergie, intolleranze, richieste particolari..." />
               </div>
@@ -612,8 +623,8 @@ const RestaurantView = ({ restaurants, reservations, onAddReservation, onBack })
 
           <div style={{ display: 'grid', gap: 16 }}>
             <div>
-              <div className="iat-label">Ristorante</div>
-              <select className="iat-input" value={loginForm.restaurant}
+              <label className="iat-label" htmlFor="rv-login-restaurant">Ristorante</label>
+              <select className="iat-input" id="rv-login-restaurant" value={loginForm.restaurant}
                 onChange={e => setLoginForm({ ...loginForm, restaurant: e.target.value })}>
                 <option value="" style={{ background: BLACK }}>Seleziona il tuo ristorante...</option>
                 {restaurants.map(r => (
@@ -624,13 +635,13 @@ const RestaurantView = ({ restaurants, reservations, onAddReservation, onBack })
               </select>
             </div>
             <div>
-              <div className="iat-label">Password</div>
-              <input className="iat-input" type="password" value={loginForm.password}
+              <label className="iat-label" htmlFor="rv-login-password">Password</label>
+              <input className="iat-input" id="rv-login-password" type="password" value={loginForm.password}
                 onChange={e => setLoginForm({ ...loginForm, password: e.target.value })}
                 placeholder="La password fornita dall'organizzazione" />
             </div>
             {loginError && (
-              <div style={{ color: '#D97B6B', fontFamily: "'Cormorant Garamond', serif",
+              <div role="alert" style={{ color: '#D97B6B', fontFamily: "'Cormorant Garamond', serif",
                 fontSize: 15, fontStyle: 'italic', textAlign: 'center' }}>{loginError}</div>
             )}
             <button className="iat-btn" onClick={handleLogin}>Accedi</button>
@@ -793,31 +804,33 @@ const RestaurantView = ({ restaurants, reservations, onAddReservation, onBack })
 
           <div style={{ display: 'grid', gap: 16 }}>
             <div>
-              <div className="iat-label">Cognome del cliente *</div>
-              <input className="iat-input" value={form.surname}
+              <label className="iat-label" htmlFor="rv-ins-surname">Cognome del cliente *</label>
+              <input className="iat-input" id="rv-ins-surname" value={form.surname}
                 onChange={e => setForm({ ...form, surname: e.target.value })} />
             </div>
             <div>
-              <div className="iat-label">Telefono *</div>
-              <input className="iat-input" type="tel" value={form.phone}
+              <label className="iat-label" htmlFor="rv-ins-phone">Telefono *</label>
+              <input className="iat-input" id="rv-ins-phone" type="tel" value={form.phone}
                 onChange={e => setForm({ ...form, phone: e.target.value })}
                 placeholder="+39 ..." />
             </div>
             <div>
-              <div className="iat-label">Email (facoltativa)</div>
-              <input className="iat-input" type="email" value={form.email}
+              <label className="iat-label" htmlFor="rv-ins-email">Email (facoltativa)</label>
+              <input className="iat-input" id="rv-ins-email" type="email" value={form.email}
                 onChange={e => setForm({ ...form, email: e.target.value })}
                 placeholder="Per invio link pagamento" />
             </div>
             <div>
-              <div className="iat-label">Persone *</div>
+              <div className="iat-label" id="rv-ins-guests-label">Persone *</div>
               <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
-                <button onClick={() => setForm({ ...form, guests: Math.max(1, form.guests - 1) })}
+                <button type="button" className="iat-icon-btn" aria-label="Diminuisci numero di persone"
+                  onClick={() => setForm({ ...form, guests: Math.max(1, form.guests - 1) })}
                   style={{ background: 'transparent', border: `1px solid ${GOLD}`, color: GOLD,
                     width: 42, height: 42, fontSize: 24, cursor: 'pointer' }}>−</button>
-                <div style={{ fontFamily: "'Cinzel', serif", fontSize: 36, color: IVORY,
+                <div role="status" aria-live="polite" aria-labelledby="rv-ins-guests-label" style={{ fontFamily: "'Cinzel', serif", fontSize: 36, color: IVORY,
                   minWidth: 60, textAlign: 'center', fontWeight: 700 }}>{form.guests}</div>
-                <button onClick={() => setForm({ ...form, guests: Math.min(20, form.guests + 1) })}
+                <button type="button" className="iat-icon-btn" aria-label="Aumenta numero di persone"
+                  onClick={() => setForm({ ...form, guests: Math.min(20, form.guests + 1) })}
                   style={{ background: 'transparent', border: `1px solid ${GOLD}`, color: GOLD,
                     width: 42, height: 42, fontSize: 24, cursor: 'pointer' }}>+</button>
                 <div style={{ marginLeft: 'auto', textAlign: 'right' }}>
@@ -829,8 +842,8 @@ const RestaurantView = ({ restaurants, reservations, onAddReservation, onBack })
               </div>
             </div>
             <div>
-              <div className="iat-label">Note (facoltativo)</div>
-              <textarea className="iat-input" rows={2} value={form.notes}
+              <label className="iat-label" htmlFor="rv-ins-notes">Note (facoltativo)</label>
+              <textarea className="iat-input" id="rv-ins-notes" rows={2} value={form.notes}
                 onChange={e => setForm({ ...form, notes: e.target.value })}
                 placeholder="Note sul cliente, allergie, preferenze..." />
             </div>
@@ -1277,6 +1290,10 @@ const AdminView = ({ restaurants, reservations, onRefresh, onBack }) => {
 // ============================================================================
 // DEMO LANDING
 // ============================================================================
+const activateOnKey = (fn) => (e) => {
+  if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fn(); }
+};
+
 const DemoLanding = ({ onSelect, onReset, reservations }) => (
   <div style={{ minHeight: '100vh', background: BLACK, color: IVORY,
     display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 40 }}>
@@ -1302,16 +1319,18 @@ const DemoLanding = ({ onSelect, onReset, reservations }) => (
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 16,
         marginBottom: 24 }}>
-        <div onClick={() => onSelect('public')} style={{
+        <div className="iat-card-select" role="button" tabIndex={0}
+          aria-label="Pagina Pubblica — prenotazione con pagamento online"
+          onClick={() => onSelect('public')} onKeyDown={activateOnKey(() => onSelect('public'))} style={{
           padding: 28, background: 'rgba(250,245,232,0.04)',
-          border: `1px solid rgba(201,168,76,0.30)`, cursor: 'pointer',
+          border: `1px solid rgba(201,168,76,0.30)`,
           transition: 'all 0.2s', textAlign: 'center',
         }}
         onMouseEnter={e => { e.currentTarget.style.borderColor = GOLD;
           e.currentTarget.style.background = 'rgba(201,168,76,0.08)'; }}
         onMouseLeave={e => { e.currentTarget.style.borderColor = 'rgba(201,168,76,0.30)';
           e.currentTarget.style.background = 'rgba(250,245,232,0.04)'; }}>
-          <div style={{ fontSize: 32, color: GOLD, marginBottom: 14 }}>◆</div>
+          <div aria-hidden="true" style={{ fontSize: 32, color: GOLD, marginBottom: 14 }}>◆</div>
           <div style={{ fontFamily: "'Cinzel', serif", fontSize: 14, letterSpacing: '3px',
             textTransform: 'uppercase', color: IVORY, fontWeight: 700, marginBottom: 10 }}>
             Pagina Pubblica
@@ -1323,16 +1342,18 @@ const DemoLanding = ({ onSelect, onReset, reservations }) => (
           </div>
         </div>
 
-        <div onClick={() => onSelect('restaurant')} style={{
+        <div className="iat-card-select" role="button" tabIndex={0}
+          aria-label="Area Ristoratori — accesso con password"
+          onClick={() => onSelect('restaurant')} onKeyDown={activateOnKey(() => onSelect('restaurant'))} style={{
           padding: 28, background: 'rgba(250,245,232,0.04)',
-          border: `1px solid rgba(201,168,76,0.30)`, cursor: 'pointer',
+          border: `1px solid rgba(201,168,76,0.30)`,
           transition: 'all 0.2s', textAlign: 'center',
         }}
         onMouseEnter={e => { e.currentTarget.style.borderColor = GOLD;
           e.currentTarget.style.background = 'rgba(201,168,76,0.08)'; }}
         onMouseLeave={e => { e.currentTarget.style.borderColor = 'rgba(201,168,76,0.30)';
           e.currentTarget.style.background = 'rgba(250,245,232,0.04)'; }}>
-          <div style={{ fontSize: 32, color: GOLD, marginBottom: 14 }}>◇</div>
+          <div aria-hidden="true" style={{ fontSize: 32, color: GOLD, marginBottom: 14 }}>◇</div>
           <div style={{ fontFamily: "'Cinzel', serif", fontSize: 14, letterSpacing: '3px',
             textTransform: 'uppercase', color: IVORY, fontWeight: 700, marginBottom: 10 }}>
             Area Ristoratori
@@ -1344,16 +1365,18 @@ const DemoLanding = ({ onSelect, onReset, reservations }) => (
           </div>
         </div>
 
-        <div onClick={() => onSelect('admin')} style={{
+        <div className="iat-card-select" role="button" tabIndex={0}
+          aria-label="Pannello Organizzatore — dashboard completa con export CSV"
+          onClick={() => onSelect('admin')} onKeyDown={activateOnKey(() => onSelect('admin'))} style={{
           padding: 28, background: 'rgba(250,245,232,0.04)',
-          border: `1px solid rgba(201,168,76,0.30)`, cursor: 'pointer',
+          border: `1px solid rgba(201,168,76,0.30)`,
           transition: 'all 0.2s', textAlign: 'center',
         }}
         onMouseEnter={e => { e.currentTarget.style.borderColor = GOLD;
           e.currentTarget.style.background = 'rgba(201,168,76,0.08)'; }}
         onMouseLeave={e => { e.currentTarget.style.borderColor = 'rgba(201,168,76,0.30)';
           e.currentTarget.style.background = 'rgba(250,245,232,0.04)'; }}>
-          <div style={{ fontSize: 32, color: GOLD, marginBottom: 14 }}>◈</div>
+          <div aria-hidden="true" style={{ fontSize: 32, color: GOLD, marginBottom: 14 }}>◈</div>
           <div style={{ fontFamily: "'Cinzel', serif", fontSize: 14, letterSpacing: '3px',
             textTransform: 'uppercase', color: IVORY, fontWeight: 700, marginBottom: 10 }}>
             Pannello Organizzatore
